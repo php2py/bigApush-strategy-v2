@@ -1,6 +1,6 @@
 {
   "initial_capital": 100000.0,
-  "total_assets": 102955.28,
+  "total_assets": 103235.28,
   "cash": 23865.28,
   "positions": [
     {
@@ -11,19 +11,19 @@
       "buy_stage": "auction",
       "strategy_tag": "S1 竞价首板 (竞价入选)",
       "buy_price": 26.58,
-      "current_price": 28.15,
+      "current_price": 30.12,
       "open_price": 26.58,
       "stop_loss": 26.71,
       "shares": 1000,
       "cost_amount": 26586.91,
       "fee": 6.91,
-      "unrealized_profit_pct": 5.91,
-      "unrealized_profit_amount": 1563.09,
+      "unrealized_profit_pct": 13.32,
+      "unrealized_profit_amount": 3533.09,
       "regime": "中性",
-      "market_value": 28150.0,
-      "highest_price": 28.15,
-      "max_profit_pct": 5.91,
-      "is_zt": true,
+      "market_value": 30120.0,
+      "highest_price": 30.12,
+      "max_profit_pct": 13.32,
+      "is_zt": false,
       "is_breakeven_locked": true
     },
     {
@@ -34,20 +34,21 @@
       "buy_stage": "instant",
       "strategy_tag": "S1 竞价首板 (竞价入选)",
       "buy_price": 5.1,
-      "current_price": 5.3,
+      "current_price": 5.0,
       "open_price": 5.0,
       "stop_loss": 5.13,
       "shares": 4800,
       "cost_amount": 24486.36,
       "fee": 6.36,
-      "unrealized_profit_pct": 3.92,
-      "unrealized_profit_amount": 953.64,
+      "unrealized_profit_pct": -1.96,
+      "unrealized_profit_amount": -486.36,
       "regime": "进攻",
-      "market_value": 25440.0,
+      "market_value": 24000.0,
       "highest_price": 5.3,
       "max_profit_pct": 3.92,
-      "is_zt": true,
-      "is_breakeven_locked": true
+      "is_zt": false,
+      "is_breakeven_locked": true,
+      "pre_market_stop": true
     },
     {
       "code": "002565",
@@ -57,19 +58,20 @@
       "buy_stage": "instant",
       "strategy_tag": "S1 竞价首板 (竞价入选)",
       "buy_price": 9.73,
-      "current_price": 10.2,
+      "current_price": 10.1,
       "open_price": 9.51,
-      "stop_loss": 9.32,
+      "stop_loss": 9.78,
       "shares": 2500,
       "cost_amount": 24331.32,
       "fee": 6.32,
-      "unrealized_profit_pct": 4.83,
-      "unrealized_profit_amount": 1168.68,
+      "unrealized_profit_pct": 3.8,
+      "unrealized_profit_amount": 918.68,
       "regime": "进攻",
-      "market_value": 25500.0,
+      "market_value": 25250.0,
       "highest_price": 10.2,
       "max_profit_pct": 4.83,
-      "is_zt": true
+      "is_zt": false,
+      "is_breakeven_locked": true
     }
   ],
   "closed_trades": [
@@ -2196,10 +2198,10 @@
     }
   ],
   "created_at": "2026-09-18 00:00:00",
-  "updated_at": "2026-11-30 15:31:05",
-  "position_market_value": 79090.0,
-  "daily_profit": 4554.43,
-  "daily_return_pct": 4.63,
-  "total_profit": 2955.28,
-  "total_return_pct": 2.96
+  "updated_at": "2026-12-01 09:26:38",
+  "position_market_value": 79370.0,
+  "daily_profit": 280.0,
+  "daily_return_pct": 0.27,
+  "total_profit": 3235.28,
+  "total_return_pct": 3.24
 }
