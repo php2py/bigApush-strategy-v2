@@ -192,55 +192,102 @@ def check_and_execute_sells(account, live_price_map, zt_set, stage="auction", to
             should_sell = False
 
         elif stage == "auction":
-            # 09:26 竞价阶段：预警与开盘抢跑指令
+            # 09:25:30 竞价阶段：分级风控预警与开盘抢跑指令（严防浅低开/保本线误杀反抽股）
             auction_chg = ((cur_price / buy_price) - 1) * 100 if buy_price > 0 else 0
             if auction_chg >= 8.5:
                 action_desc = "⚡ 竞价一字涨停锁仓"
                 reason = f"竞价一字涨停预期({auction_chg:+.2f}%)，全天坚决持股锁仓，杜绝过早抢跑"
-            elif cur_price <= stop_loss or auction_chg <= -3.0:
-                # 强势龙头豁免机制：若此前最高浮盈>=6%或持股1天强势股，且非一字跌停(-8.5%以内)，给予09:35~09:40观察反抽期，杜绝开盘第一分钟在地板价恐慌割肉
+                pos["pre_market_stop"] = False
+                pos["observe_rebound"] = False
+            elif auction_chg <= -5.0:
+                # 强势龙头豁免机制：若此前最高浮盈>=6%且非一字跌停(-8.5%以内)，给予09:40反抽观察期
                 if max_profit_pct >= 6.0 and auction_chg > -8.5:
                     action_desc = "⚠️ 龙头低开·反抽观察"
-                    reason = f"前日强势涨停(最高+{max_profit_pct:.1f}%)，竞价低开({auction_chg:+.2f}%)，给予09:35~09:40反抽观察期，暂不抢跑"
+                    reason = f"前日强势涨停(最高+{max_profit_pct:.1f}%)，竞价深低开({auction_chg:+.2f}%)，给予09:40反抽观察期，暂不抢跑"
                     pos["pre_market_stop"] = False
                     pos["observe_rebound"] = True
                 else:
-                    action_desc = "🚨 竞价破位·开盘抢跑"
-                    reason = f"竞价大幅低开({auction_chg:+.2f}%)跌破防守线，指令：09:30:00 开盘市价挂单抢跑止损，杜绝深套"
+                    action_desc = "🚨 竞价核按钮·开盘抢跑"
+                    reason = f"竞价大幅低开({auction_chg:+.2f}%)触发重度核按钮风控，指令：开盘市价抢跑止损，杜绝深套"
                     pos["pre_market_stop"] = True
+                    pos["observe_rebound"] = False
+            elif cur_price <= stop_loss or auction_chg <= -2.5:
+                # 中轻度低开(-5.0% ~ -2.5%)或轻触防守/保本线：不再竞价一刀切判死刑，给 09:31~09:40 观察反抽承接
+                action_desc = "⚠️ 竞价浅低开·反抽观察"
+                reason = f"竞价浅低开/触及防守线({auction_chg:+.2f}%)，暂不竞价盲目抢跑，延后至09:40确认分时反抽承接"
+                pos["pre_market_stop"] = False
+                pos["observe_rebound"] = True
             elif auction_chg <= -1.5:
                 action_desc = "⚠️ 竞价偏弱·盯盘预警"
                 reason = f"竞价微幅低开({auction_chg:+.2f}%)，建议开盘观察反抽分时均线力度，若不回抽择机减仓"
+                pos["pre_market_stop"] = False
             elif auction_chg >= 3.0:
                 action_desc = "🎯 竞价高开超预期"
                 reason = f"竞价强势高开({auction_chg:+.2f}%)，9:30开盘观察冲高力度，若不板可在 9:35 冲高止盈"
+                pos["pre_market_stop"] = False
+                pos["observe_rebound"] = False
             else:
                 action_desc = "👀 竞价平开盯盘"
                 reason = f"竞价平稳，开盘观察分时承接与量能"
+                pos["pre_market_stop"] = False
             should_sell = False  # 竞价不直接扣减成交，等待 09:30 开盘后执行
 
         else:
-            # 09:31 / 09:35 / 09:55 开盘实盘操作阶段
+            # 09:31 / 09:40 / 09:50 开盘实盘操作阶段
             # 0. 龙头量化风控铁律：破今开-5%坚决弃龙止损
             open_p_val = float(pos.get("open_price") or open_price or cur_price)
             chg_from_open = ((cur_price / open_p_val) - 1) * 100 if open_p_val > 0 else 0
+            # 反抽修复判定：开盘后资金强力拉起站稳开盘价+1.5%且回到防守线上方、接近/翻红成本价
+            rebound_rescued = (
+                open_p_val > 0
+                and cur_price >= open_p_val * 1.015
+                and cur_price > stop_loss
+                and unrealized_profit_pct >= -1.0
+            )
             if chg_from_open <= -5.0 and not is_zt:
                 action_desc = "🪓 破今开-5%坚决弃龙"
                 reason = f"日内跌破开盘价-5%({chg_from_open:.1f}%)主力弃守，坚决斩仓止损杜绝深套"
                 should_sell = True
 
-            # 1. 竞价已标记开盘抢跑止损
+            # 1. 竞价已标记开盘抢跑止损（若开盘资金已强力反抽修复，自动撤回死刑避免倒在黎明前）
             elif pos.get("pre_market_stop") and not is_zt:
-                action_desc = "🚨 竞价破位抢跑成交"
-                reason = f"执行开盘竞价低开抢跑纪律({unrealized_profit_pct:+.2f}%)，市价止损出局避免深亏"
-                should_sell = True
-
-            # 1.1 龙头低开观察期：若到了 09:38/09:55 仍无力反抽且跌破防守线，按纪律止损
-            elif pos.get("observe_rebound") and stage in ["confirm", "settle", "afternoon"] and not is_zt:
-                if cur_price <= stop_loss or unrealized_profit_pct <= -2.5:
-                    action_desc = "🚨 反抽无力止损"
-                    reason = f"观察期({stage})反抽未果({unrealized_profit_pct:+.2f}%)，跌破防守线，止损离场"
+                if rebound_rescued:
+                    pos["pre_market_stop"] = False
+                    pos["observe_rebound"] = True
+                    action_desc = "🔄 竞价抢跑撤回·反抽观察"
+                    reason = f"开盘强力拉升修复({unrealized_profit_pct:+.2f}%，较开盘{chg_from_open:+.2f}%)，自动撤回竞价抢跑指令，转入反抽观察"
+                    should_sell = False
+                else:
+                    action_desc = "🚨 竞价破位抢跑成交"
+                    reason = f"执行开盘竞价低开抢跑纪律({unrealized_profit_pct:+.2f}%)，市价止损出局避免深亏"
                     should_sell = True
+
+            # 1.1 浅低开/龙头低开观察期：09:31 给予反抽缓冲（仅极端深跌 -5.5% 兜底急停）；09:40 及以后验收反抽结果
+            elif pos.get("observe_rebound") and stage == "instant" and not is_zt:
+                if unrealized_profit_pct <= -5.5:
+                    action_desc = "🚨 观察期深跌急止损"
+                    reason = f"09:31 开盘继续下杀({unrealized_profit_pct:+.2f}% <= -5.5%)，放弃反抽等待，坚决止损"
+                    should_sell = True
+                elif rebound_rescued:
+                    pos["observe_rebound"] = False
+                    action_desc = "🔄 开盘反抽转强持股"
+                    reason = f"09:31 分时强力反抽修复({unrealized_profit_pct:+.2f}%)，解除低开观察恢复持股"
+                    should_sell = False
+                else:
+                    action_desc = "⏳ 浅低开反抽缓冲观察"
+                    reason = f"处于09:31~09:40反抽观察期({unrealized_profit_pct:+.2f}%)，暂不在开盘第一分钟恐慌割肉，待09:40确认"
+                    should_sell = False
+
+            elif pos.get("observe_rebound") and stage in ["confirm", "settle", "afternoon"] and not is_zt:
+                if cur_price <= stop_loss or unrealized_profit_pct <= -2.5 or (cur_price < open_p_val and unrealized_profit_pct < 0):
+                    action_desc = "🚨 反抽无力止损"
+                    reason = f"观察期({stage})反抽未果({unrealized_profit_pct:+.2f}%)，跌破防守线/开盘价，按纪律止损离场"
+                    should_sell = True
+                else:
+                    pos["observe_rebound"] = False
+                    action_desc = "🔄 反抽确认站稳持股"
+                    reason = f"观察期({stage})成功反抽站稳开盘价与防守线上方({unrealized_profit_pct:+.2f}%)，解除观察继续持有"
+                    should_sell = False
 
             # 2. 触发保本防守线（此前大肉回落）
             elif pos.get("is_breakeven_locked") and cur_price <= stop_loss:
@@ -316,6 +363,12 @@ def check_and_execute_sells(account, live_price_map, zt_set, stage="auction", to
                 "code": code,
                 "name": name,
                 "buy_date": buy_date,
+                "buy_time": pos.get("buy_time") or "",
+                "buy_stage": pos.get("buy_stage") or "",
+                "strategy_id": pos.get("strategy_id") or "",
+                "strategy_tag": pos.get("strategy_tag") or "",
+                "sector": pos.get("sector") or "",
+                "buy_regime": pos.get("regime") or "",
                 "buy_price": buy_price,
                 "sell_date": today_str,
                 "sell_time": datetime.now().strftime("%H:%M:%S"),
@@ -521,9 +574,11 @@ def execute_stage_buys(account, pushed_stocks, stage="auction", today_str=None, 
         pos_entry = {
             "code": code,
             "name": name,
+            "sector": str(stock.get("sector") or "其他"),
             "buy_date": today_str,
             "buy_time": datetime.now().strftime("%H:%M:%S"),
             "buy_stage": stage,
+            "strategy_id": stock.get("strategy_id") or "",
             "strategy_tag": strategy_tag,
             "buy_price": push_price,
             "current_price": push_price,

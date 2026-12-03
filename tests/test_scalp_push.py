@@ -181,3 +181,80 @@ def test_same_day_sold_stock_cooldown_and_holiday_check():
     assert is_trading_day("2026-10-08") is True
     assert is_trading_day("2026-10-09") is True
 
+
+def test_tiered_auction_stop_loss_rebound_rescue_and_attribution():
+    """验证策略 2 分级竞价止损、开盘反抽撤回抢跑、以及平仓买入归因字段透传"""
+    from scalp_account_manager import check_and_execute_sells
+
+    # 场景 1：浅低开(-3.5%) 不判竞价死刑 -> 09:31 缓冲不割肉 -> 09:40 反抽站稳继续持股
+    acc_shallow = {
+        "cash": 50000.0,
+        "positions": [{
+            "code": "600715", "name": "文投控股", "buy_date": "2026-12-01",
+            "buy_time": "09:31:15", "buy_stage": "instant", "strategy_id": "S1",
+            "strategy_tag": "⚡ S1 极速秒板", "sector": "传媒", "regime": "进攻",
+            "buy_price": 10.00, "open_price": 10.00, "stop_loss": 9.75,
+            "shares": 2000, "cost_amount": 20010.0
+        }],
+        "closed_trades": []
+    }
+    # 09:25 竞价浅低开 -3.5% (9.65)
+    check_and_execute_sells(acc_shallow, {"600715": {"f2": 9.65, "f3": -3.5, "f15": 9.65, "f16": 9.65, "f17": 9.65}}, set(), stage="auction", today_str="2026-12-02")
+    assert acc_shallow["positions"][0]["pre_market_stop"] is False
+    assert acc_shallow["positions"][0]["observe_rebound"] is True
+
+    # 09:31 仍微跌至 9.70 (-3.0%)：处于缓冲观察期，不应在第一分钟割肉
+    sells_inst = check_and_execute_sells(acc_shallow, {"600715": {"f2": 9.70, "f3": -3.0, "f15": 9.72, "f16": 9.65, "f17": 9.65}}, set(), stage="instant", today_str="2026-12-02")
+    assert sells_inst[0]["is_executed"] is False
+    assert len(acc_shallow["positions"]) == 1
+
+    # 09:40 成功反抽至 10.08 (+0.8%，站稳开盘价和止损线)：解除观察继续持有
+    sells_conf = check_and_execute_sells(acc_shallow, {"600715": {"f2": 10.08, "f3": 0.8, "f15": 10.10, "f16": 9.65, "f17": 9.65}}, set(), stage="confirm", today_str="2026-12-02")
+    assert sells_conf[0]["is_executed"] is False
+    assert acc_shallow["positions"][0]["observe_rebound"] is False
+
+    # 场景 2：重度核按钮(-6.0%) 标记 pre_market_stop=True，若 09:31 暴力反抽翻红(+1.0%)则自动撤回死刑
+    acc_rescue = {
+        "cash": 50000.0,
+        "positions": [{
+            "code": "002148", "name": "北纬科技", "buy_date": "2026-12-01",
+            "buy_time": "09:25:35", "buy_stage": "auction", "strategy_id": "S1",
+            "strategy_tag": "🔥 S1 竞价首板", "sector": "通信", "regime": "中性",
+            "buy_price": 10.00, "open_price": 9.40, "stop_loss": 9.75,
+            "shares": 2000, "cost_amount": 20010.0
+        }],
+        "closed_trades": []
+    }
+    check_and_execute_sells(acc_rescue, {"002148": {"f2": 9.40, "f3": -6.0, "f15": 9.40, "f16": 9.40, "f17": 9.40}}, set(), stage="auction", today_str="2026-12-02")
+    assert acc_rescue["positions"][0]["pre_market_stop"] is True
+
+    sells_rescue = check_and_execute_sells(acc_rescue, {"002148": {"f2": 10.10, "f3": 1.0, "f15": 10.12, "f16": 9.40, "f17": 9.40}}, set(), stage="instant", today_str="2026-12-02")
+    assert sells_rescue[0]["is_executed"] is False
+    assert acc_rescue["positions"][0]["pre_market_stop"] is False
+    assert "撤回" in sells_rescue[0]["action"]
+
+    # 场景 3：重度核按钮(-6.0%) 开盘无反抽 -> 09:31 果断抢跑止损，且平仓记录完整透传买入归因字段
+    acc_cut = {
+        "cash": 50000.0,
+        "positions": [{
+            "code": "603703", "name": "盛洋科技", "buy_date": "2026-12-01",
+            "buy_time": "09:40:05", "buy_stage": "confirm", "strategy_id": "S2",
+            "strategy_tag": "👑 S2 主线龙头", "sector": "通信设备", "regime": "中性",
+            "buy_price": 10.00, "open_price": 9.40, "stop_loss": 9.75,
+            "shares": 2000, "cost_amount": 20010.0
+        }],
+        "closed_trades": []
+    }
+    check_and_execute_sells(acc_cut, {"603703": {"f2": 9.40, "f3": -6.0, "f15": 9.40, "f16": 9.40, "f17": 9.40}}, set(), stage="auction", today_str="2026-12-02")
+    sells_cut = check_and_execute_sells(acc_cut, {"603703": {"f2": 9.35, "f3": -6.5, "f15": 9.45, "f16": 9.30, "f17": 9.40}}, set(), stage="instant", today_str="2026-12-02")
+    assert sells_cut[0]["is_executed"] is True
+    assert len(acc_cut["closed_trades"]) == 1
+    closed = acc_cut["closed_trades"][0]
+    assert closed["buy_stage"] == "confirm"
+    assert closed["buy_time"] == "09:40:05"
+    assert closed["strategy_id"] == "S2"
+    assert closed["strategy_tag"] == "👑 S2 主线龙头"
+    assert closed["sector"] == "通信设备"
+    assert closed["buy_regime"] == "中性"
+
+
