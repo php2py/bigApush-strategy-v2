@@ -97,7 +97,9 @@ def run_scalp_push(stage="auction", is_demo=False, force=False):
     print(f"  ✓ 分析完成: 全市场扫描 {total_cnt} 只，合格优选 {qualified_cnt} 只，市场处于【{res.get('regime')}】模式")
 
     # 提取真正上榜推荐的标的
-    pushed_stocks = get_stage_pushed_stocks(res, stage=stage)
+    observe_confirm = stage == "confirm" and not is_demo and not force
+    eligible_for_shadow = [] if observe_confirm else None
+    pushed_stocks = get_stage_pushed_stocks(res, stage=stage, eligible_for_shadow=eligible_for_shadow)
 
     # ── 1. 模拟账户操作：处理昨日持仓处置 (T+1 卖出/预警) ──
     account = load_account()
@@ -137,7 +139,21 @@ def run_scalp_push(stage="auction", is_demo=False, force=False):
         account_data=account
     )
 
-    # 发送推送
+    # 发送推送，并在 finally 中执行 09:40 旁路影子记录（不阻塞飞书推送）
+    try:
+        return _send_stage_push(
+            notifier, card_json, stage_label, today_str, res, account, pushed_stocks, sell_actions
+        )
+    finally:
+        if observe_confirm:
+            try:
+                from scalp_confirm_shadow import record_shadow
+                record_shadow(today_str, pushed_stocks, eligible_for_shadow)
+            except Exception as exc:
+                print(f"  ⚠️ 09:40 旁路影子快照记录失败: {exc}")
+
+
+def _send_stage_push(notifier, card_json, stage_label, today_str, res, account, pushed_stocks, sell_actions):
     print("  📤 正在向飞书推送卡片...")
     success = notifier.send_card(card_json)
     if success:

@@ -242,6 +242,13 @@ def evaluate_daily_scalp(date_str=None, is_demo=False, account=None):
     price_map = {str(x.get("f12")): x for x in (raw_stocks or [])}
     zt_set = {str(x.get("c") or x.get("f12") or "") for x in (zt_pool or [])}
 
+    if not is_demo and date_str == datetime.now().strftime("%Y-%m-%d") and datetime.now().hour >= 15:
+        try:
+            from scalp_confirm_shadow import settle_shadow
+            settle_shadow(date_str, price_map)
+        except Exception as exc:
+            print(f"  ⚠️ 09:40 旁路影子结算失败: {exc}")
+
     # 1. 执行模拟账户收盘日结
     settle_info = settle_daily_account(account, price_map, zt_set, today_str=date_str)
 

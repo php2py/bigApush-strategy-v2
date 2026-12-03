@@ -809,7 +809,7 @@ def intraday_entry_block(stock, stage, regime):
     return f"评分低于{min_score:.1f}" if score < min_score else None
 
 
-def get_stage_pushed_stocks(analysis_res, stage="auction"):
+def get_stage_pushed_stocks(analysis_res, stage="auction", eligible_for_shadow=None):
     """
     获取指定时段真正推荐上榜的个股列表（按 S1~S4 策略独立规则筛选 + 内部按 Line 67 得分倒序）
     【实战原则】：严格排除当时已封死涨停的标的，不打板、不排板，只推荐有明确买入/低吸空间的未封死标的
@@ -908,6 +908,9 @@ def get_stage_pushed_stocks(analysis_res, stage="auction"):
             block = intraday_entry_block(stock, stage, regime)
         candidate = {**stock, "watch_only": bool(block), "entry_block_reason": block}
         (watch_candidates if block else trade_candidates).append(candidate)
+
+    if eligible_for_shadow is not None:
+        eligible_for_shadow[:] = list(trade_candidates)
 
     # 优先保留可执行候选。观察候选可补位，行业硬风控和模拟开仓仍单独检查。
     selected = []
