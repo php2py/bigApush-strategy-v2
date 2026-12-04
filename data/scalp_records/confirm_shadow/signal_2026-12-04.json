@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-04",
+  "snapshot_time": "09:40:49",
+  "minute_cutoff": "09:40",
+  "official_push": [
+    {
+      "code": "001223",
+      "name": "欧克科技",
+      "push_price": 35.36
+    },
+    {
+      "code": "000681",
+      "name": "视觉中国",
+      "push_price": 14.68
+    },
+    {
+      "code": "603383",
+      "name": "顶点软件",
+      "push_price": 27.19
+    }
+  ],
+  "baseline": [
+    {
+      "code": "001223",
+      "name": "欧克科技",
+      "push_price": 35.36
+    },
+    {
+      "code": "000681",
+      "name": "视觉中国",
+      "push_price": 14.68
+    },
+    {
+      "code": "603383",
+      "name": "顶点软件",
+      "push_price": 27.19
+    }
+  ],
+  "shadow": [],
+  "checked": [
+    {
+      "code": "001223",
+      "name": "欧克科技",
+      "push_price": 35.36,
+      "passed": false
+    },
+    {
+      "code": "000681",
+      "name": "视觉中国",
+      "push_price": 14.68,
+      "passed": false
+    },
+    {
+      "code": "603383",
+      "name": "顶点软件",
+      "push_price": 27.19,
+      "passed": false
+    },
+    {
+      "code": "600345",
+      "name": "长江通信",
+      "push_price": 38.61,
+      "passed": false
+    },
+    {
+      "code": "002703",
+      "name": "浙江世宝",
+      "push_price": 16.49,
+      "passed": false
+    },
+    {
+      "code": "002655",
+      "name": "共达电声",
+      "push_price": 29.55,
+      "passed": false
+    },
+    {
+      "code": "603283",
+      "name": "赛腾股份",
+      "push_price": 44.59,
+      "passed": false
+    },
+    {
+      "code": "002970",
+      "name": "锐明技术",
+      "push_price": 32.57,
+      "passed": false
+    },
+    {
+      "code": "001268",
+      "name": "联合精密",
+      "push_price": 20.62,
+      "passed": false
+    }
+  ],
+  "removed": [
+    "001223",
+    "000681",
+    "603383"
+  ],
+  "added": [],
+  "missing_minute_data": []
+}
