@@ -1,0 +1,39 @@
+{
+  "signal_date": "2026-12-04",
+  "same_close": {
+    "date": "2026-12-04",
+    "baseline": {
+      "signals": 3,
+      "observed": 3,
+      "win_rate_pct": 0.0,
+      "average_return_pct": -5.2961,
+      "stocks": [
+        {
+          "code": "001223",
+          "name": "欧克科技",
+          "push_price": 35.36,
+          "return_pct": -5.543
+        },
+        {
+          "code": "000681",
+          "name": "视觉中国",
+          "push_price": 14.68,
+          "return_pct": -5.8583
+        },
+        {
+          "code": "603383",
+          "name": "顶点软件",
+          "push_price": 27.19,
+          "return_pct": -4.4869
+        }
+      ]
+    },
+    "shadow": {
+      "signals": 0,
+      "observed": 0,
+      "win_rate_pct": null,
+      "average_return_pct": null,
+      "stocks": []
+    }
+  }
+}
