@@ -35,5 +35,77 @@
       "average_return_pct": null,
       "stocks": []
     }
+  },
+  "next_open": {
+    "date": "2026-12-07",
+    "baseline": {
+      "signals": 3,
+      "observed": 3,
+      "win_rate_pct": 0.0,
+      "average_return_pct": -6.7502,
+      "stocks": [
+        {
+          "code": "001223",
+          "name": "欧克科技",
+          "push_price": 35.36,
+          "return_pct": -6.4762
+        },
+        {
+          "code": "000681",
+          "name": "视觉中国",
+          "push_price": 14.68,
+          "return_pct": -8.515
+        },
+        {
+          "code": "603383",
+          "name": "顶点软件",
+          "push_price": 27.19,
+          "return_pct": -5.2593
+        }
+      ]
+    },
+    "shadow": {
+      "signals": 0,
+      "observed": 0,
+      "win_rate_pct": null,
+      "average_return_pct": null,
+      "stocks": []
+    }
+  },
+  "next_close": {
+    "date": "2026-12-07",
+    "baseline": {
+      "signals": 3,
+      "observed": 3,
+      "win_rate_pct": 0.0,
+      "average_return_pct": -6.4305,
+      "stocks": [
+        {
+          "code": "001223",
+          "name": "欧克科技",
+          "push_price": 35.36,
+          "return_pct": -8.5973
+        },
+        {
+          "code": "000681",
+          "name": "视觉中国",
+          "push_price": 14.68,
+          "return_pct": -7.0163
+        },
+        {
+          "code": "603383",
+          "name": "顶点软件",
+          "push_price": 27.19,
+          "return_pct": -3.6778
+        }
+      ]
+    },
+    "shadow": {
+      "signals": 0,
+      "observed": 0,
+      "win_rate_pct": null,
+      "average_return_pct": null,
+      "stocks": []
+    }
   }
 }
