@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-07",
+  "snapshot_time": "09:40:44",
+  "minute_cutoff": "09:40",
+  "official_push": [
+    {
+      "code": "001337",
+      "name": "四川黄金",
+      "push_price": 34.9
+    },
+    {
+      "code": "002893",
+      "name": "京能热力",
+      "push_price": 8.78
+    },
+    {
+      "code": "000913",
+      "name": "钱江摩托",
+      "push_price": 10.59
+    }
+  ],
+  "baseline": [],
+  "shadow": [],
+  "checked": [],
+  "removed": [],
+  "added": [],
+  "missing_minute_data": []
+}

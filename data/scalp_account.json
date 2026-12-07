@@ -1,6 +1,6 @@
 {
   "initial_capital": 100000.0,
-  "total_assets": 105283.77,
+  "total_assets": 105383.77,
   "cash": 80063.77,
   "positions": [
     {
@@ -11,16 +11,16 @@
       "buy_stage": "instant",
       "strategy_tag": "S1 竞价首板 (竞价入选)",
       "buy_price": 12.34,
-      "current_price": 12.61,
+      "current_price": 12.66,
       "open_price": 12.15,
       "stop_loss": 11.91,
       "shares": 2000,
       "cost_amount": 24686.42,
       "fee": 6.42,
-      "unrealized_profit_pct": 2.19,
-      "unrealized_profit_amount": 533.58,
+      "unrealized_profit_pct": 2.59,
+      "unrealized_profit_amount": 633.58,
       "regime": "进攻",
-      "market_value": 25220.0,
+      "market_value": 25320.0,
       "highest_price": 13.09,
       "max_profit_pct": 3.48,
       "is_zt": false,
@@ -2332,10 +2332,10 @@
     }
   ],
   "created_at": "2026-09-18 00:00:00",
-  "updated_at": "2026-12-07 09:31:30",
-  "position_market_value": 25220.0,
-  "daily_profit": -326.33,
-  "daily_return_pct": -0.31,
-  "total_profit": 5283.77,
-  "total_return_pct": 5.28
+  "updated_at": "2026-12-07 09:40:44",
+  "position_market_value": 25320.0,
+  "daily_profit": -226.33,
+  "daily_return_pct": -0.21,
+  "total_profit": 5383.77,
+  "total_return_pct": 5.38
 }
