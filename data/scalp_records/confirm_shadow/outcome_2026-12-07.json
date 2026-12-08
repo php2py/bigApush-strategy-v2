@@ -16,5 +16,39 @@
       "average_return_pct": null,
       "stocks": []
     }
+  },
+  "next_open": {
+    "date": "2026-12-08",
+    "baseline": {
+      "signals": 0,
+      "observed": 0,
+      "win_rate_pct": null,
+      "average_return_pct": null,
+      "stocks": []
+    },
+    "shadow": {
+      "signals": 0,
+      "observed": 0,
+      "win_rate_pct": null,
+      "average_return_pct": null,
+      "stocks": []
+    }
+  },
+  "next_close": {
+    "date": "2026-12-08",
+    "baseline": {
+      "signals": 0,
+      "observed": 0,
+      "win_rate_pct": null,
+      "average_return_pct": null,
+      "stocks": []
+    },
+    "shadow": {
+      "signals": 0,
+      "observed": 0,
+      "win_rate_pct": null,
+      "average_return_pct": null,
+      "stocks": []
+    }
   }
 }
