@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-08",
+  "snapshot_time": "09:40:45",
+  "minute_cutoff": "09:40",
+  "official_push": [
+    {
+      "code": "600693",
+      "name": "东百集团",
+      "push_price": 8.21
+    },
+    {
+      "code": "003010",
+      "name": "若羽臣",
+      "push_price": 30.6
+    },
+    {
+      "code": "603983",
+      "name": "丸美生物",
+      "push_price": 32.98
+    }
+  ],
+  "baseline": [],
+  "shadow": [],
+  "checked": [],
+  "removed": [],
+  "added": [],
+  "missing_minute_data": []
+}
