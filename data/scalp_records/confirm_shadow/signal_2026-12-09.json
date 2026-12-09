@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-09",
+  "snapshot_time": "09:40:48",
+  "minute_cutoff": "09:40",
+  "official_push": [
+    {
+      "code": "002212",
+      "name": "天融信",
+      "push_price": 6.69
+    },
+    {
+      "code": "603040",
+      "name": "新坐标",
+      "push_price": 46.84
+    },
+    {
+      "code": "002164",
+      "name": "宁波东力",
+      "push_price": 26.78
+    }
+  ],
+  "baseline": [],
+  "shadow": [],
+  "checked": [],
+  "removed": [],
+  "added": [],
+  "missing_minute_data": []
+}
