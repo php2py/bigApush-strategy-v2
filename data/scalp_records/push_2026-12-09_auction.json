@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-09",
+  "time": "09:26:41",
+  "stage": "auction",
+  "regime": "防守",
+  "stocks": [
+    {
+      "code": "002642",
+      "name": "荣联科技",
+      "push_time": "09:26:41",
+      "stage": "auction",
+      "strategy_tag": "S1 竞价首板 (竞价入选)",
+      "push_price": 12.72,
+      "open_price": 12.72,
+      "pre_close": 12.3,
+      "stop_loss": 12.47,
+      "grade": "B",
+      "score": 69.1,
+      "is_zt": false,
+      "is_leader": false,
+      "sector": "IT服务Ⅱ",
+      "watch_only": false,
+      "entry_block_reason": null,
+      "vol_ratio": 11.3,
+      "net_flow": 0.0,
+      "traded_vwap": 12.72
+    },
+    {
+      "code": "000530",
+      "name": "冰山冷热",
+      "push_time": "09:26:41",
+      "stage": "auction",
+      "strategy_tag": "S1 竞价首板 (竞价入选)",
+      "push_price": 11.94,
+      "open_price": 11.94,
+      "pre_close": 11.61,
+      "stop_loss": 11.7,
+      "grade": "B",
+      "score": 61.3,
+      "is_zt": false,
+      "is_leader": false,
+      "sector": "通用设备",
+      "watch_only": false,
+      "entry_block_reason": null,
+      "vol_ratio": 2.21,
+      "net_flow": 0.0,
+      "traded_vwap": 11.94
+    }
+  ]
+}
