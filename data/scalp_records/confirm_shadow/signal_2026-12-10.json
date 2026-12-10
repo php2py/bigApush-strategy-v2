@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-10",
+  "snapshot_time": "09:40:54",
+  "minute_cutoff": "09:40",
+  "official_push": [
+    {
+      "code": "600114",
+      "name": "东睦股份",
+      "push_price": 21.29
+    },
+    {
+      "code": "002354",
+      "name": "天娱数科",
+      "push_price": 6.76
+    },
+    {
+      "code": "002771",
+      "name": "真视通",
+      "push_price": 14.61
+    }
+  ],
+  "baseline": [
+    {
+      "code": "600114",
+      "name": "东睦股份",
+      "push_price": 21.29
+    },
+    {
+      "code": "002354",
+      "name": "天娱数科",
+      "push_price": 6.76
+    },
+    {
+      "code": "002771",
+      "name": "真视通",
+      "push_price": 14.61
+    }
+  ],
+  "shadow": [
+    {
+      "code": "002771",
+      "name": "真视通",
+      "push_price": 14.61
+    }
+  ],
+  "checked": [
+    {
+      "code": "600114",
+      "name": "东睦股份",
+      "push_price": 21.29,
+      "passed": false
+    },
+    {
+      "code": "002354",
+      "name": "天娱数科",
+      "push_price": 6.76,
+      "passed": false
+    },
+    {
+      "code": "002771",
+      "name": "真视通",
+      "push_price": 14.61,
+      "passed": true
+    },
+    {
+      "code": "603660",
+      "name": "苏州科达",
+      "push_price": 7.87,
+      "passed": false
+    },
+    {
+      "code": "002606",
+      "name": "大连电瓷",
+      "push_price": 11.85,
+      "passed": false
+    },
+    {
+      "code": "002343",
+      "name": "慈文传媒",
+      "push_price": 5.99,
+      "passed": false
+    },
+    {
+      "code": "603608",
+      "name": "天创股份",
+      "push_price": 19.74,
+      "passed": false
+    }
+  ],
+  "removed": [
+    "600114",
+    "002354"
+  ],
+  "added": [],
+  "missing_minute_data": []
+}
